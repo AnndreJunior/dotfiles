@@ -1,6 +1,0 @@
-# Pacotes Linux necessários (Ubuntu/Debian, Arch e Fedora)
-neovim
-tmux
-wl-clipboard
-xclip
-xsel

@@ -5,14 +5,13 @@ Este repositório contém meus dotfiles pessoais. Novas configurações serão a
 ## Estrutura
 
 - Configurações (dotfiles) do projeto, que serão adicionadas ao longo do tempo
-- `setup.sh` — script de instalação (a ser criado)
-- `packages.txt` — lista de pacotes Linux necessários
+- `setup.sh` — script de instalação
 
 ## Sobre o `setup.sh`
 
-Haverá um script chamado `setup.sh` na raiz do repositório, responsável por:
+O script `setup.sh` na raiz do repositório é responsável por:
 
-- Instalar os pacotes necessários para o sistema.
+- Instalar o Neovim e o tmux conforme a distribuição.
 - Instalar/copiar os dotfiles do projeto para os locais corretos.
 
 ### Requisitos do script
@@ -24,8 +23,10 @@ Haverá um script chamado `setup.sh` na raiz do repositório, responsável por:
 
 ### Pacotes e dependências
 
-- Os pacotes Linux necessários estão listados no arquivo `packages.txt`. O `setup.sh` deve consultar essa lista e instalá-los conforme a distribuição.
-- **WSL**: a configuração do Neovim usa `~/.local/bin/win32yank.exe` para acessar o clipboard do Windows. No WSL, o `setup.sh` deve baixar/instalar o `win32yank.exe` nesse caminho (com permissão de execução). Em Linux nativo, esse binário não é necessário.
+- O `setup.sh` instala apenas o Neovim, o tmux e os dotfiles; não instala outros pré-requisitos (como git, unzip, ripgrep, etc.).
+- No Ubuntu/Debian, o Neovim é instalado a partir da release mais recente do GitHub em `/opt/nvim-linux-<arch>` (usando `curl`); o tmux é instalado via `apt`. No Arch e no Fedora, ambos são instalados pelo gerenciador de pacotes da distribuição.
+- Quando executado via `curl` (modo remoto), o script verifica se o `git` está instalado. Se não estiver, informa o usuário e encerra com erro.
+- **WSL**: a configuração do Neovim usa `~/.local/bin/win32yank.exe` para acessar o clipboard do Windows. No WSL, o `setup.sh` deve baixar/instalar o `win32yank.exe` nesse caminho (com permissão de execução), usando `curl` e `unzip` já instalados no sistema. Em Linux nativo, esse binário não é necessário.
 
 ## Diretrizes para agentes
 
