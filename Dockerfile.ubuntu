@@ -1,0 +1,7 @@
+# Ubuntu/Debian
+FROM ubuntu:24.04
+
+# Copia os arquivos do projeto para /dotfiles dentro do container.
+COPY . /dotfiles
+
+WORKDIR /dotfiles

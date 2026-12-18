@@ -1,0 +1,7 @@
+# Arch Linux
+FROM archlinux:latest
+
+# Copia os arquivos do projeto para /dotfiles dentro do container.
+COPY . /dotfiles
+
+WORKDIR /dotfiles
