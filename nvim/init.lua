@@ -122,6 +122,22 @@ do
   --  Schedule the setting after `UiEnter` because it can increase startup-time.
   --  Remove this option if you want your OS clipboard to remain independent.
   --  See `:help 'clipboard'`
+  if vim.fn.has('wsl') == 1 then
+    -- WSL: use win32yank to talk to the Windows clipboard
+    local win32yank = vim.fn.expand('~/.local/bin/win32yank.exe')
+    vim.g.clipboard = {
+      name = 'win32yank',
+      copy = {
+        ['+'] = { win32yank, '-i', '--crlf' },
+        ['*'] = { win32yank, '-i', '--crlf' },
+      },
+      paste = {
+        ['+'] = { win32yank, '-o', '--lf' },
+        ['*'] = { win32yank, '-o', '--lf' },
+      },
+      cache_enabled = 1,
+    }
+  end
   vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
   -- Enable break indent
